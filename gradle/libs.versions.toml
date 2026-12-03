@@ -9,7 +9,7 @@ agp = "9.5.3"
 cacheFix = "3.0.3"
 
 # Kotlin
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coroutines = "1.11.0"
 dokka = "2.3.0"
 
@@ -23,7 +23,7 @@ preference = "1.2.1"
 testRunner = "1.7.0"
 
 # Compose
-compose = "1.13.0"
+compose = "1.13.1"
 composeMaterial3 = "1.5.0"
 
 # Google

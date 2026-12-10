@@ -75,6 +75,7 @@ internal constructor(
 
       ratingDelegate = null
       versionUpgradeAvailable = null
+      showUpdateChangeLog = null
       billingUpsell = null
       showDataPolicy = null
       dispatchers = null

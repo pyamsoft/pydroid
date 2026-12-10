@@ -116,14 +116,14 @@ internal constructor(
 
         b.update { lines ->
           if (isLoggingEnabled.value) {
-            // This can potentially be a huge list that can affect performance.
-            lines +
+            val newLine =
                 InAppDebugLogLine(
                     timestamp = timestamp,
                     level = level,
                     line = line,
                     throwable = throwable,
                 )
+            (lines + newLine).trimToBudget()
           } else {
             emptyList()
           }
@@ -157,6 +157,34 @@ internal constructor(
 
       Log.WARN -> log(Level.WARNING, t, message, throwable)
       else -> log(Level.DEBUG, t, message, throwable)
+    }
+  }
+
+  companion object {
+
+    // 2 million characters of log lines is around 4 MB ish of strings
+    private const val MAX_RETAINED_LOG_CHARS = 2L * 1024 * 1024
+
+    @CheckResult
+    private fun List<InAppDebugLogLine>.trimToBudget(): List<InAppDebugLogLine> {
+      val self = this
+
+      if (self.isEmpty()) {
+        return self
+      }
+
+      var keepFrom = self.lastIndex
+      var total = self[keepFrom].line.length.toLong()
+      while (keepFrom > 0) {
+        val next = total + self[keepFrom - 1].line.length
+        if (next > MAX_RETAINED_LOG_CHARS) {
+          break
+        }
+        total = next
+        keepFrom -= 1
+      }
+
+      return if (keepFrom == 0) self else self.drop(keepFrom)
     }
   }
 }

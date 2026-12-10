@@ -4,7 +4,7 @@ PYDroid library for pyamsoft applications
 
 ## What is PYDroid
 
-The current version is `30.0.0`
+The current version is `30.0.6`
 
 PYDroid is the **py**amsoft An**droid** library. It contains common  
 functions and classes that are used in multiple pyamsoft projects.  
@@ -18,9 +18,12 @@ such is not meant for use outside of pyamsoft projects.
 [billing-noop](https://github.com/pyamsoft/pydroid/tree/main/billing-noop)
 [billing-play](https://github.com/pyamsoft/pydroid/tree/main/billing-play)
 [bootstrap](https://github.com/pyamsoft/pydroid/tree/main/bootstrap)
+[bootstrap-noop](https://github.com/pyamsoft/pydroid/tree/main/bootstrap-noop)
+[bootstrap-play](https://github.com/pyamsoft/pydroid/tree/main/bootstrap-play)
 [bus](https://github.com/pyamsoft/pydroid/tree/main/bus)
 [core](https://github.com/pyamsoft/pydroid/tree/main/core)
 [notify](https://github.com/pyamsoft/pydroid/tree/main/notify)
+[theme](https://github.com/pyamsoft/pydroid/tree/main/theme)
 [ui](https://github.com/pyamsoft/pydroid/tree/main/ui)
 [util](https://github.com/pyamsoft/pydroid/tree/main/util)
 

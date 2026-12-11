@@ -23,17 +23,18 @@ pluginManagement {
   }
 }
 
-// A plugin for easy JDK management
-// You can configure the JDK in "Build, Execution" -> "Build Tools" -> "Gradle" -> (Advanced)
-// Pick Adoptium/Temurin
 plugins {
+  val isDevelopmentIDE: Boolean = (System.getenv("PYAMSOFT_DEVELOPMENT_IDE").orEmpty() == "1")
+
+  // A plugin for easy JDK management
+  // You can configure the JDK in "Build, Execution" -> "Build Tools" -> "Gradle" -> (Advanced)
+  // Pick Adoptium/Temurin
   // FDroid builds do NOT want this enabled, but on our local machine we DO want this
   // This environment variable is set by our "flatpak launcher script"
   // and can be updated via bin/toolchain-sync
   //
   // We should regularly update as JVM releases happen.
-  val isFoojayEnabled: Boolean = (System.getenv("PYAMSOFT_USE_FOOJAY").orEmpty() == "1")
-  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" apply isFoojayEnabled
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0" apply isDevelopmentIDE
 }
 
 dependencyResolutionManagement {

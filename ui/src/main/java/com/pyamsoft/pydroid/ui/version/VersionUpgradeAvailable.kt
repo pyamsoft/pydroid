@@ -177,6 +177,9 @@ internal constructor(
               vm.handleInAppUpdateFailed()
             }
       }
+
+      // Unit return
+      return@rememberUpdatedState
     }
 
     val handleUpgradeStarted by rememberUpdatedState {

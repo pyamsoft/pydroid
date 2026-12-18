@@ -148,7 +148,7 @@ private fun InAppDebugScreen(
   val lines = state.inAppDebuggingLogLines.collectAsStateListWithLifecycle()
 
   val snackbarHostState = remember { SnackbarHostState() }
-  val (copied, setCopied) = remember { mutableStateOf(false) }
+  val [copied, setCopied] = remember { mutableStateOf(false) }
 
   val handleCopied by rememberUpdatedState {
     onCopyLogs()
@@ -419,7 +419,7 @@ private fun <T : Any> DebugSelect(
     description: String,
     onSelect: (T?) -> Unit,
 ) {
-  val (isOpen, setOpen) = remember { mutableStateOf(false) }
+  val [isOpen, setOpen] = remember { mutableStateOf(false) }
 
   Row(
       modifier = modifier,
